@@ -1,0 +1,9 @@
+{
+  "name": "honestsale",
+  "version": "1.0.0",
+  "description": "Finds sale prices that break the EU 30-day rule",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "scripts": { "test": "node --test" }
+}

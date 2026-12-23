@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HonestSale: check your sale prices against the EU 30-day rule</title>
+<meta name="description" content="Upload your price history and see which past sales broke the EU 30-day price rule. Free, and your file never leaves your computer.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; img-src 'self' data:; style-src 'self'; form-action 'none'; base-uri 'none'">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="js/app.js"></script>
+</head>
+<body>
+<header class="top">
+  <p class="brand">HonestSale</p>
+  <a href="https://github.com/Shamseldeen1/HonestSale">Source code</a>
+</header>
+<main>
+  <section class="hero">
+    <div class="intro">
+      <h1>Was it really on sale?</h1>
+      <p>In the EU, a “was” price must be the lowest price of the last 30 days. Change the numbers to see what the label should say.</p>
+      <form id="quick" class="quick">
+        <label>Was price on the label <input id="q-was" inputmode="decimal" value="100.00" autocomplete="off"></label>
+        <label>Lowest price in the last 30 days <input id="q-low" inputmode="decimal" value="75.00" autocomplete="off"></label>
+        <label>Sale price <input id="q-now" inputmode="decimal" value="70.00" autocomplete="off"></label>
+      </form>
+    </div>
+    <div class="labels" aria-live="polite">
+      <figure class="tag"><figcaption>What the shop says</figcaption>
+        <p class="percent" id="t-claimed"></p><p class="prices"><s id="t-was"></s> <b id="t-now"></b></p></figure>
+      <figure class="tag honest"><figcaption>What the label should say</figcaption>
+        <p class="percent" id="t-real"></p><p class="prices"><s id="t-low"></s> <b id="t-now2"></b></p></figure>
+    </div>
+  </section>
+
+  <section class="check" aria-labelledby="check-title">
+    <h2 id="check-title">Check a whole shop</h2>
+    <p>Choose a CSV file with four columns: <code>product</code>, <code>date</code>, <code>price</code> and <code>was_price</code>. Add one row each time a price changed, and leave <code>was_price</code> empty when there was no sale.</p>
+    <div class="actions">
+      <label class="button" for="file">Choose price history</label>
+      <input type="file" id="file" accept=".csv,text/csv,text/plain">
+      <button type="button" class="plain" id="sample">Try an example shop</button>
+      <a href="sample.csv" download>Download the example file</a>
+    </div>
+    <label class="option"><input type="checkbox" id="growing"> My country lets a growing sale (−20%, then −40%) keep its first “was” price</label>
+    <p class="private">Your file stays on your computer. This page has no server and cannot send it anywhere.</p>
+  </section>
+
+  <section id="results" class="results" hidden aria-labelledby="result-title">
+    <h2 id="result-title" tabindex="-1"></h2>
+    <p id="result-text"></p>
+    <details id="errors" hidden><summary></summary><ul></ul></details>
+    <div class="actions" id="tools">
+      <label>Show <select id="filter"><option value="problem">problems</option><option value="review">sales to check by hand</option><option value="ok">honest sales</option><option value="all">all sales</option></select></label>
+      <button type="button" class="plain" id="download">Download report</button>
+    </div>
+    <ol id="sales"></ol>
+    <p id="more" hidden></p>
+  </section>
+
+  <section class="rule">
+    <h2>The rule</h2>
+    <p><a href="https://eur-lex.europa.eu/eli/dir/1998/6/2022-05-28">Directive 98/6/EC, Article 6a</a> says that a shop announcing a price reduction must show the lowest price of at least the 30 days before it. In 2024 the EU Court of Justice added that the percentage must be calculated from that price too (<a href="https://curia.europa.eu/jcms/upload/docs/application/pdf/2024-09/cp240152en.pdf">case C-330/23</a>).</p>
+    <p>Countries may have their own rules for growing sales, new products and food that spoils quickly. HonestSale finds sales that need attention. It is not legal advice.</p>
+  </section>
+</main>
+</body>
+</html>
