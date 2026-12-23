@@ -1,68 +1,81 @@
-/* The look comes from supermarket shelf labels: yellow card, heavy narrow digits, red strike. */
-@font-face { font-family: Archivo; src: url(fonts/archivo.woff2) format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
-:root { --card: #ffd91a; --ink: #1d1a4b; --red: #c4122f; --green: #00694a; --shelf: #e7e9f2; --paper: #fff; --quiet: #54527a; }
+/* One idea: a sale is a sticker, and the truth is under it.
+   Bubblegum pink shelf, grocery-sign lettering, yellow stickers, plum ink. */
+@font-face { font-family: Bowlby; src: url(fonts/bowlby.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: Familjen; src: url(fonts/familjen.woff2) format("woff2"); font-weight: 400 700; font-display: swap; }
+:root { --pink: #ff86b5; --plum: #3a0a3e; --yellow: #ffe500; --white: #fff; --blush: #ffe3ee; --mint: #a8efc9; }
 * { box-sizing: border-box; }
-body { margin: 0; background: var(--paper); color: var(--ink); font: 400 1.0625rem/1.55 Archivo, "Arial Narrow", sans-serif; }
-main, .top { max-width: 70rem; margin: 0 auto; padding: 0 1.5rem; }
+body { margin: 0; background: var(--pink); color: var(--plum); font: 400 1.125rem/1.5 Familjen, "Trebuchet MS", sans-serif; }
+section { padding-inline: max(1.25rem, calc(50vw - 34rem)); }
 a { color: inherit; text-underline-offset: .2em; }
-:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
-h1, h2, h3 { font-stretch: 78%; line-height: 1.02; margin: 0; text-wrap: balance; }
-h1 { font-weight: 850; font-size: clamp(2.75rem, 7vw, 5rem); }
-h2 { font-weight: 800; font-size: 2.1rem; }
-p { max-width: 62ch; margin: .8rem 0; }
-code { font: 700 1em Archivo, sans-serif; }
+:focus-visible { outline: 4px solid var(--plum); outline-offset: 3px; }
+h1, h2, h3 { font: 400 1rem/1.02 Bowlby, Impact, sans-serif; margin: 0; text-wrap: balance; }
+h2 { font-size: clamp(1.9rem, 4.6vw, 3.2rem); }
+p { max-width: 60ch; margin: .8rem 0; }
 
-.top { display: flex; justify-content: space-between; align-items: baseline; padding-block: 1.1rem; }
-.brand { font-weight: 850; font-stretch: 78%; font-size: 1.35rem; margin: 0; }
+.hero { text-align: center; padding-bottom: 4rem; overflow: hidden; }
+.brand { display: flex; justify-content: space-between; max-width: none; font-weight: 700; margin: 1rem 0 0; }
+.brand a { font-weight: 400; }
+h1 { font-size: clamp(2.5rem, 6.4vw, 5.2rem); margin: 1.4rem 0 1.8rem; }
 
-.hero { display: grid; grid-template-columns: 1fr 1.1fr; gap: 3rem; align-items: center; padding-block: 2.5rem 4rem; }
-.quick { display: grid; gap: .7rem; margin-top: 1.6rem; max-width: 26rem; }
-.quick label { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
-.quick input { width: 7.5rem; font: 700 1.25rem Archivo, sans-serif; text-align: right; color: inherit; padding: .35rem .6rem; border: 2px solid var(--ink); background: #fff; }
+/* The sticker */
+.stage { width: min(24rem, 78vw); margin: 0 auto; }
+#sticker { display: block; width: 100%; overflow: visible; transform: rotate(-4deg); cursor: grab; touch-action: pan-y; user-select: none; }
+#sticker:active { cursor: grabbing; }
+#sticker text { font-family: Bowlby, Impact, sans-serif; fill: var(--plum); }
+.over rect { fill: var(--yellow); } .under rect { fill: var(--white); }
+.shade { fill: var(--plum); opacity: .16; }
+.cuts { fill: none; stroke: var(--plum); stroke-width: 1.5; stroke-dasharray: 26 9; opacity: .35; }
+#sticker .word { font-size: 64px; text-anchor: middle; letter-spacing: .04em; }
+#sticker .price { font-size: 44px; } #sticker .was { text-decoration: line-through; font-size: 32px; }
+#sticker .small { font: 700 21px Familjen, sans-serif; }
+#sticker .end { text-anchor: end; } #sticker .mid { text-anchor: middle; }
+.peel { display: block; margin-top: 1.8rem; font-weight: 700; }
+.peel input { display: block; width: 100%; margin: .5rem 0 0; appearance: none; height: 2rem; background: linear-gradient(var(--plum), var(--plum)) center / 100% 4px no-repeat; cursor: pointer; }
+.peel input::-webkit-slider-thumb { appearance: none; width: 2rem; height: 2rem; background: var(--yellow); border: 4px solid var(--plum); transform: rotate(-8deg); }
+.peel input::-moz-range-thumb { width: 1.6rem; height: 1.6rem; background: var(--yellow); border: 4px solid var(--plum); border-radius: 0; }
 
-/* The labels hang on one grey shelf edge. */
-.labels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem; border-top: 14px solid var(--shelf); }
-.tag { container-type: inline-size; margin: 0; background: var(--card); padding: 1rem 1.2rem 1.2rem; min-height: 19rem; display: flex; flex-direction: column; }
-.tag figcaption { font-weight: 600; }
-.percent { font-weight: 900; font-stretch: 62%; font-size: 42cqi; line-height: .9; margin: auto 0 .8rem; letter-spacing: -.02em; }
-.percent.small { font-size: 24cqi; }
-.prices { margin: 0; font-size: 1.4rem; }
-.prices b { font-weight: 850; }
-s { text-decoration-color: var(--red); text-decoration-thickness: 3px; }
-.honest { background: var(--ink); color: #fff; }
-.honest s { text-decoration-color: #ff6b81; }
+/* The three numbers live inside a sentence, so nobody has to guess what a field means. */
+.story { margin-top: 2.2rem; }
+.story p { font-size: clamp(1.25rem, 2.5vw, 1.7rem); line-height: 1.85; margin-inline: auto; max-width: 36ch; }
+.story input { width: 6.4em; font: 700 1em Familjen, sans-serif; color: inherit; text-align: center; background: var(--white); border: 0; border-bottom: 4px solid var(--plum); padding: .05em .2em; }
+.story .answer { text-wrap: balance; font-weight: 700; line-height: 1.4; min-height: 2.8em; margin-top: .4rem; }
 
-.check { background: var(--shelf); margin-inline: calc(50% - 50vw); padding: 3rem calc(50vw - 50%); }
-.actions { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1.4rem; margin: 1.3rem 0; }
-.button, .plain { font: 700 1.0625rem Archivo, sans-serif; padding: .75rem 1.3rem; cursor: pointer; border: 2px solid var(--ink); }
-.button { background: var(--ink); color: #fff; }
-.plain { background: transparent; color: var(--ink); }
-.plain:hover { background: var(--card); }
+.check { background: var(--plum); color: var(--white); padding-block: 4rem; }
+.check :focus-visible { outline-color: var(--yellow); }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.4rem; margin: 1.5rem 0; }
+.button, .plain { font: 700 1.15rem Familjen, sans-serif; padding: .8rem 1.4rem; cursor: pointer; border: 4px solid transparent; }
+.button { background: var(--yellow); color: var(--plum); transform: rotate(-1.5deg); }
+.button:hover { transform: rotate(0); }
+.plain { background: none; color: inherit; border-color: currentColor; }
+.check .plain:hover { background: var(--white); color: var(--plum); }
+.results .plain:hover { background: var(--yellow); }
 #file { position: absolute; opacity: 0; width: 1px; height: 1px; }
-.button:has(+ #file:focus-visible) { outline: 3px solid var(--red); outline-offset: 3px; }
-.option { display: flex; gap: .6rem; align-items: baseline; max-width: 62ch; }
-.private { color: var(--quiet); }
+.button:has(+ #file:focus-visible) { outline: 4px solid var(--white); outline-offset: 3px; }
+.option { display: flex; gap: .7rem; align-items: baseline; max-width: 60ch; }
+.option input { width: 1.1rem; height: 1.1rem; accent-color: var(--yellow); flex: none; }
+.format summary { cursor: pointer; text-decoration: underline; text-underline-offset: .2em; width: max-content; }
 
-.results { padding-block: 3rem 1rem; }
+.results { background: var(--white); padding-block: 4rem 2rem; }
 #result-title:focus { outline: none; }
-#sales { list-style: none; padding: 0; margin: 1rem 0; }
-#sales li { display: grid; grid-template-columns: minmax(0, 1fr) 22rem; gap: 1rem 2.5rem; padding: 1.6rem 0; border-top: 2px solid var(--shelf); }
-#sales h3 { font-size: 1.4rem; font-weight: 800; overflow-wrap: anywhere; }
-.verdict { font-weight: 700; }
-.problem .verdict { color: var(--red); } .ok .verdict { color: var(--green); }
-.facts { display: flex; flex-wrap: wrap; gap: .3rem 2rem; margin: .8rem 0 0; }
-.facts div { display: flex; flex-direction: column-reverse; }
-.facts dt { color: var(--quiet); font-size: .95rem; } .facts dd { margin: 0; font-weight: 800; font-size: 1.35rem; font-stretch: 85%; }
-svg { width: 100%; height: auto; overflow: visible; }
-svg text { font: 500 11px Archivo, sans-serif; fill: var(--ink); }
-.window { fill: var(--card); opacity: .45; } .line { fill: none; stroke: var(--ink); stroke-width: 2.5; }
-.was { stroke: var(--red); stroke-width: 2; stroke-dasharray: 5 4; } .low { fill: var(--red); }
-#errors { background: #fff4c2; padding: .7rem 1rem; }
-select { font: inherit; padding: .5rem; border: 2px solid var(--ink); background: #fff; color: inherit; }
-.rule { padding-block: 2.5rem 4rem; }
+#errors { background: var(--blush); padding: .8rem 1.1rem; }
+select { font: inherit; font-weight: 700; padding: .6rem; border: 4px solid var(--plum); border-radius: 0; background: #fff; color: inherit; max-width: 100%; }
+#sales { list-style: none; padding: 0; margin: 2.5rem 0 0; }
+#sales li { margin-bottom: 4rem; }
+#sales h3 { font-size: clamp(1.4rem, 3vw, 2rem); overflow-wrap: anywhere; }
+.verdict { display: inline-block; font-weight: 700; padding: .15rem .7rem; background: var(--blush); }
+.problem .verdict { background: var(--plum); color: var(--white); } .ok .verdict { background: var(--mint); }
 
-@media (max-width: 52rem) {
-  .hero { grid-template-columns: 1fr; gap: 2rem; padding-block: 1rem 3rem; }
-  .tag { min-height: 14rem; padding: .8rem; }
-  #sales li { grid-template-columns: 1fr; }
-}
+/* The last 30 days as price stickers in a row. Width = how long, height = how expensive. */
+.strip { display: grid; grid-template-columns: minmax(0, 1fr) clamp(5.5rem, 16vw, 9rem); gap: .6rem; margin-top: 1.2rem; }
+.days { display: flex; align-items: flex-end; height: 9.5rem; gap: 3px; background: var(--blush); }
+.bar { min-width: 0; height: 100%; }
+.bar { flex-basis: 0; display: flex; align-items: flex-end; }
+.bar span, .now span { display: block; width: 100%; background: var(--pink); padding: .5rem .6rem; font-weight: 700; font-size: 1.15rem; line-height: 1.1; min-height: 2.2rem; overflow: hidden; white-space: nowrap; }
+.bar.lowest span { background: var(--yellow); }
+.bar.unknown span { background: repeating-linear-gradient(45deg, #fff 0 6px, var(--blush) 6px 12px); height: 100%; font-weight: 400; font-size: 1rem; }
+.now { display: flex; align-items: flex-end; height: 9.5rem; }
+.now span { background: var(--plum); color: var(--white); }
+.strip small { font-size: .95rem; } .strip .ends { display: flex; justify-content: space-between; gap: 1rem; }
+
+.rule { background: var(--white); padding-block: 3rem 5rem; }
+@media (max-width: 40rem) { .story p { max-width: none; } .bar span, .now span { font-size: 1rem; padding: .4rem .35rem; } }

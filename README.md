@@ -2,9 +2,9 @@
 
 **Find sale prices that break the EU 30-day rule, before a regulator does.**
 
-[Open HonestSale](https://shamseldeen1.github.io/HonestSale/) and press *Try an example shop*.
+[Open HonestSale](https://shamseldeen1.github.io/HonestSale/) and peel the sticker, or press *Try an example shop*.
 
-![HonestSale comparing the label a shop shows with the label the law asks for](docs/screenshot.png)
+![The HonestSale page: a yellow sale sticker that peels off to show the real discount](docs/screenshot.png)
 
 ## The problem
 
@@ -17,7 +17,7 @@ shop system, and checks every past sale in it.
 
 ## What you get
 
-- **Problem**, **honest** or **check by hand** for each sale, with the reason and a small price chart
+- **Problem**, **honest** or **check by hand** for each sale, with the 30 days before it drawn as a row of price stickers
 - The discount shown next to the real discount
 - A CSV report
 - Privacy: the file never leaves your computer. The page has no server, and its security policy blocks
@@ -58,6 +58,6 @@ Then open http://localhost:8000. [How it works](docs/HOW-IT-WORKS.md) explains t
 
 [Directive 98/6/EC, Article 6a](https://eur-lex.europa.eu/eli/dir/1998/6/2022-05-28) and the
 [EU Court of Justice, case C-330/23](https://curia.europa.eu/jcms/upload/docs/application/pdf/2024-09/cp240152en.pdf).
-The font is Archivo, under the SIL Open Font License.
+The fonts are Bowlby One and Familjen Grotesk, under the SIL Open Font License.
 
 Built by Shams Eldin Wasiya with help from Claude Code. MIT License.

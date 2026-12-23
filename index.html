@@ -5,46 +5,68 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>HonestSale: check your sale prices against the EU 30-day rule</title>
 <meta name="description" content="Upload your price history and see which past sales broke the EU 30-day price rule. Free, and your file never leaves your computer.">
+<meta name="theme-color" content="#ff86b5">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; img-src 'self' data:; style-src 'self'; form-action 'none'; base-uri 'none'">
 <link rel="icon" href="icon.svg">
+<link rel="preload" href="fonts/bowlby.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 <script type="module" src="js/app.js"></script>
 </head>
 <body>
-<header class="top">
-  <p class="brand">HonestSale</p>
-  <a href="https://github.com/Shamseldeen1/HonestSale">Source code</a>
-</header>
 <main>
   <section class="hero">
-    <div class="intro">
-      <h1>Was it really on sale?</h1>
-      <p>In the EU, a “was” price must be the lowest price of the last 30 days. Change the numbers to see what the label should say.</p>
-      <form id="quick" class="quick">
-        <label>Was price on the label <input id="q-was" inputmode="decimal" value="100.00" autocomplete="off"></label>
-        <label>Lowest price in the last 30 days <input id="q-low" inputmode="decimal" value="75.00" autocomplete="off"></label>
-        <label>Sale price <input id="q-now" inputmode="decimal" value="70.00" autocomplete="off"></label>
-      </form>
+    <p class="brand">HonestSale <a href="https://github.com/Shamseldeen1/HonestSale">Source code</a></p>
+    <h1>Peel off the sale sticker</h1>
+
+    <div class="stage">
+      <svg id="sticker" viewBox="0 0 400 400" role="img" aria-labelledby="sticker-text">
+        <title id="sticker-text"></title>
+        <defs>
+          <clipPath id="stuck"><polygon id="stuck-shape"/></clipPath>
+          <linearGradient id="back" x1="1" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#d9d2c4"/><stop offset=".35" stop-color="#fffdf6"/><stop offset="1" stop-color="#ebe5d8"/></linearGradient>
+        </defs>
+        <g class="under">
+          <rect width="400" height="400"/>
+          <text x="376" y="64" class="small end">Lowest price in 30 days</text>
+          <text id="u-low" x="376" y="118" class="price end"></text>
+          <text x="376" y="222" class="small end">The real discount</text>
+          <text id="u-real" x="376" y="338" class="big end"></text>
+        </g>
+        <polygon id="shade" class="shade"/>
+        <g class="over" clip-path="url(#stuck)">
+          <rect width="400" height="400"/>
+          <path class="cuts" d="M60 0q14 30 0 60t0 60M340 280q14 30 0 60t0 60"/>
+          <text x="200" y="92" class="word">SALE</text>
+          <text id="o-claimed" x="200" y="232" class="big mid"></text>
+          <text id="o-was" x="200" y="296" class="price mid was"></text>
+          <text id="o-now" x="200" y="352" class="price mid"></text>
+        </g>
+        <polygon id="flap" fill="url(#back)"/>
+      </svg>
+      <label class="peel"><span>Drag the sticker, or use this</span><input type="range" id="peel" min="0" max="100" value="0"></label>
     </div>
-    <div class="labels" aria-live="polite">
-      <figure class="tag"><figcaption>What the shop says</figcaption>
-        <p class="percent" id="t-claimed"></p><p class="prices"><s id="t-was"></s> <b id="t-now"></b></p></figure>
-      <figure class="tag honest"><figcaption>What the label should say</figcaption>
-        <p class="percent" id="t-real"></p><p class="prices"><s id="t-low"></s> <b id="t-now2"></b></p></figure>
-    </div>
+
+    <form id="quick" class="story">
+      <p>The label says it was <input id="q-was" aria-label="Was price on the label" inputmode="decimal" value="100.00" autocomplete="off">
+      and now it’s <input id="q-now" aria-label="Sale price" inputmode="decimal" value="70.00" autocomplete="off">.
+      But in the last 30 days it cost as little as <input id="q-low" aria-label="Lowest price in the last 30 days" inputmode="decimal" value="75.00" autocomplete="off">.</p>
+      <p class="answer" id="answer" role="status"></p>
+    </form>
   </section>
 
   <section class="check" aria-labelledby="check-title">
-    <h2 id="check-title">Check a whole shop</h2>
-    <p>Choose a CSV file with four columns: <code>product</code>, <code>date</code>, <code>price</code> and <code>was_price</code>. Add one row each time a price changed, and leave <code>was_price</code> empty when there was no sale.</p>
+    <h2 id="check-title">Now peel a whole shop</h2>
+    <p>Choose your price history and every past sale is checked at once.</p>
     <div class="actions">
       <label class="button" for="file">Choose price history</label>
       <input type="file" id="file" accept=".csv,text/csv,text/plain">
       <button type="button" class="plain" id="sample">Try an example shop</button>
-      <a href="sample.csv" download>Download the example file</a>
     </div>
-    <label class="option"><input type="checkbox" id="growing"> My country lets a growing sale (−20%, then −40%) keep its first “was” price</label>
-    <p class="private">Your file stays on your computer. This page has no server and cannot send it anywhere.</p>
+    <label class="option"><input type="checkbox" id="growing"> <span>My country lets a growing sale (−20%, then −40%) keep its first “was” price</span></label>
+    <p class="note">Your file stays on your computer. This page has no server and cannot send it anywhere.</p>
+    <details class="format"><summary>What the file needs</summary>
+      <p>A CSV file with four columns: <b>product</b>, <b>date</b>, <b>price</b> and <b>was_price</b>. Add one row each time a price changed, and leave was_price empty when there was no sale. <a href="sample.csv" download>Download the example file</a></p>
+    </details>
   </section>
 
   <section id="results" class="results" hidden aria-labelledby="result-title">
@@ -60,8 +82,8 @@
   </section>
 
   <section class="rule">
-    <h2>The rule</h2>
-    <p><a href="https://eur-lex.europa.eu/eli/dir/1998/6/2022-05-28">Directive 98/6/EC, Article 6a</a> says that a shop announcing a price reduction must show the lowest price of at least the 30 days before it. In 2024 the EU Court of Justice added that the percentage must be calculated from that price too (<a href="https://curia.europa.eu/jcms/upload/docs/application/pdf/2024-09/cp240152en.pdf">case C-330/23</a>).</p>
+    <h2>The rule behind it</h2>
+    <p>When a shop in the EU announces a price reduction, the “was” price must be the lowest price of at least the 30 days before it (<a href="https://eur-lex.europa.eu/eli/dir/1998/6/2022-05-28">Directive 98/6/EC, Article 6a</a>). In 2024 the EU Court of Justice added that the percentage must be calculated from that price too (<a href="https://curia.europa.eu/jcms/upload/docs/application/pdf/2024-09/cp240152en.pdf">case C-330/23</a>).</p>
     <p>Countries may have their own rules for growing sales, new products and food that spoils quickly. HonestSale finds sales that need attention. It is not legal advice.</p>
   </section>
 </main>

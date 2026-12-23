@@ -4,6 +4,7 @@
 |---|---|
 | `js/csv.js` | Read and write CSV files and dates |
 | `js/audit.js` | **The rule.** Decide if each sale is honest |
+| `js/sticker.js` | Fold the sale sticker at the top of the page |
 | `js/app.js` | Show the answers on the page |
 | `tests/audit.test.mjs` | Prove that the rule is right |
 
@@ -41,6 +42,13 @@ between, the sale is broken and the exception ends.
 
 **Exactly 30 days.** One test ends a cheap price 30 days before the sale (does not count) and another ends it
 29 days before (counts). Rules with limits break at the limit, so that is where to test.
+
+## The sticker that peels
+
+The sticker is a square with sides of 400. `fold()` cuts it along a diagonal line, `x + y = c`. The part below the
+line has been peeled. To draw the folded part, each corner is mirrored over the line: the point `(x, y)` lands on
+`(c − y, c − x)`. A test checks that the stuck part and the folded part together are always as big as the whole
+sticker, so no paper is lost. The slider does the same job as the mouse, so the page also works with a keyboard.
 
 ## Safety
 

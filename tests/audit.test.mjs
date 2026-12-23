@@ -99,3 +99,14 @@ test("the example shop shows every kind of result, and both copies are the same"
   assert.equal(SAMPLE.trim(), file.trim());
   assert.deepEqual(summary(audit(readPrices(SAMPLE).rows)), { sales: 7, problems: 3, ok: 3, review: 1 });
 });
+test("the sticker folds without losing any paper", async () => {
+  const { fold } = await import("../js/sticker.js");
+  const area = (p) => Math.abs(p.reduce((sum, [x, y], i) => {
+    const [a, b] = p[(i + 1) % p.length];
+    return sum + x * b - a * y;
+  }, 0)) / 2;
+  for (const amount of [0.01, 0.25, 0.5, 0.51, 0.8, 1]) {
+    const { stuck, flap } = fold(amount);
+    assert.ok(Math.abs(area(stuck) + area(flap) - 400 * 400) < 0.01, `amount ${amount}`);
+  }
+});
