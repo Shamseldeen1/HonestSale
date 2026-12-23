@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>HonestSale: check your sale prices against the EU 30-day rule</title>
 <meta name="description" content="Upload your price history and see which past sales broke the EU 30-day price rule. Free, and your file never leaves your computer.">
-<meta name="theme-color" content="#ff86b5">
+<meta name="theme-color" content="#170b2b">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; img-src 'self' data:; style-src 'self'; form-action 'none'; base-uri 'none'">
 <link rel="icon" href="icon.svg">
 <link rel="preload" href="fonts/bowlby.woff2" as="font" type="font/woff2" crossorigin>
@@ -13,60 +13,118 @@
 <script type="module" src="js/app.js"></script>
 </head>
 <body>
+<svg class="defs" aria-hidden="true" width="0" height="0">
+  <symbol id="p-headphones" viewBox="0 0 200 200">
+    <path d="M42 122V104a58 62 0 0 1 116 0v18" fill="none" stroke="#c81e6b" stroke-width="20" stroke-linecap="round"/>
+    <path d="M42 118V104a58 62 0 0 1 116 0v14" fill="none" stroke="#ff5ca3" stroke-width="12" stroke-linecap="round"/>
+    <path d="M58 72a50 50 0 0 1 40-24" fill="none" stroke="#ffc2dc" stroke-width="5" stroke-linecap="round"/>
+    <rect x="20" y="108" width="42" height="80" rx="19" fill="#ff5ca3"/><rect x="138" y="108" width="42" height="80" rx="19" fill="#ff5ca3"/>
+    <rect x="52" y="114" width="19" height="68" rx="9" fill="#3b1050"/><rect x="129" y="114" width="19" height="68" rx="9" fill="#3b1050"/>
+    <rect x="28" y="120" width="7" height="42" rx="3.5" fill="#ffc2dc"/><circle cx="162" cy="148" r="9" fill="#ffe500"/><circle cx="162" cy="148" r="4" fill="#c81e6b"/>
+  </symbol>
+  <symbol id="p-lamp" viewBox="0 0 200 200">
+    <path class="beam" d="M112 104 160 60 200 190H78z" fill="#fff27a"/>
+    <ellipse cx="70" cy="184" rx="46" ry="9" fill="#a83c00"/><path d="M28 180a42 16 0 0 1 84 0z" fill="#ff8a3d"/>
+    <path d="M70 168 42 100 108 46" fill="none" stroke="#a83c00" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M70 166 42 100 108 46" fill="none" stroke="#ffb37d" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+    <circle cx="42" cy="100" r="9" fill="#ffe500"/><circle cx="108" cy="46" r="8" fill="#ffe500"/>
+    <path d="M98 40a26 26 0 0 1 38-14l28 34-54 50-20-42z" fill="#ff8a3d"/><path d="M98 40a26 26 0 0 1 22-18l4 6-26 26-8 14z" fill="#ffc79f"/>
+    <path d="M110 110a10 37 47 0 1 54-50 10 37 47 0 1-54 50z" fill="#fff9c9"/>
+  </symbol>
+  <symbol id="p-grinder" viewBox="0 0 200 200">
+    <g class="crank"><path d="M100 66V40h52" fill="none" stroke="#c9f4ff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><rect x="143" y="20" width="18" height="24" rx="8" fill="#ff8a3d"/></g>
+    <path d="M58 108a42 46 0 0 1 84 0z" fill="#23c4dc"/><path d="M68 100a32 34 0 0 1 24-30" fill="none" stroke="#c9f4ff" stroke-width="6" stroke-linecap="round"/>
+    <rect x="50" y="104" width="100" height="12" rx="4" fill="#0d7f95"/>
+    <path d="M46 116h108l8 66H38z" fill="#b5622d"/><path d="M46 116h24l-6 66H38z" fill="#d98146"/><rect x="34" y="180" width="132" height="10" rx="4" fill="#7c3d16"/>
+    <rect x="74" y="138" width="62" height="32" rx="4" fill="#7c3d16"/><rect x="79" y="142" width="52" height="24" rx="3" fill="#d98146"/><circle cx="105" cy="154" r="6" fill="#ffe500"/>
+    <g fill="#4a1f08"><ellipse cx="22" cy="186" rx="8" ry="5" transform="rotate(-20 22 186)"/><ellipse cx="180" cy="186" rx="8" ry="5" transform="rotate(24 180 186)"/></g>
+  </symbol>
+  <symbol id="p-coat" viewBox="0 0 200 200">
+    <path d="M100 24v-6a8 8 0 1 0-8-8" fill="none" stroke="#e8dcff" stroke-width="5" stroke-linecap="round"/><path d="M60 42 100 22l40 20" fill="none" stroke="#e8dcff" stroke-width="6" stroke-linecap="round"/>
+    <path d="M62 38 30 62 16 150l24 6 18-66z" fill="#1c9e6c"/><path d="m138 38 32 24 14 88-24 6-18-66z" fill="#1c9e6c"/>
+    <path d="M62 38h76l10 150H52z" fill="#35d694"/><path d="M62 38h20l-8 150H52z" fill="#8df5c6"/>
+    <path d="m78 34 22 44 22-44 14 8-22 52h-28L64 42z" fill="#1c9e6c"/><path d="M100 78v110" stroke="#0e6b47" stroke-width="3"/>
+    <path d="M55 116h90l1 15H54z" fill="#0e6b47"/><rect x="90" y="112" width="20" height="23" rx="3" fill="none" stroke="#ffe500" stroke-width="5"/>
+    <g fill="#ffe500"><circle cx="88" cy="98" r="4"/><circle cx="88" cy="150" r="4"/><circle cx="88" cy="170" r="4"/></g>
+    <path d="m16 150 24 6-2 12-24-6zM184 150l-24 6 2 12 24-6z" fill="#0e6b47"/>
+  </symbol>
+  <symbol id="p-phone" viewBox="0 0 200 200">
+    <rect x="54" y="14" width="96" height="176" rx="20" fill="#5a35c9"/><rect x="50" y="14" width="94" height="176" rx="20" fill="#9a78ff"/>
+    <rect x="60" y="26" width="38" height="46" rx="12" fill="#2b1470"/><circle cx="79" cy="39" r="8" fill="#6fe7f7"/><circle cx="79" cy="59" r="8" fill="#6fe7f7"/>
+    <g fill="#ffe500"><circle cx="97" cy="112" r="13"/><circle cx="115" cy="126" r="13"/><circle cx="108" cy="147" r="13"/><circle cx="86" cy="147" r="13"/><circle cx="79" cy="126" r="13"/></g><circle cx="97" cy="131" r="12" fill="#ff5ca3"/>
+  </symbol>
+  <symbol id="p-mat" viewBox="0 0 200 200">
+    <path d="M10 184h150v-10H10z" fill="#0d7f95"/><path d="M58 88h100a50 50 0 0 1 0 98H58z" fill="#23c4dc"/><path d="M58 88h100c10 0 18 3 26 8H58z" fill="#a8f3ff"/>
+    <circle cx="58" cy="137" r="49" fill="#0d7f95"/><path d="M58 137a8 8 0 0 1 14 6 18 18 0 0 1-34-6 28 28 0 0 1 54 0 36 36 0 0 1-70 4" fill="none" stroke="#a8f3ff" stroke-width="6" stroke-linecap="round"/>
+    <path d="M118 88v98M130 88v98" stroke="#ff5ca3" stroke-width="7"/>
+  </symbol>
+  <symbol id="p-box" viewBox="0 0 200 200">
+    <path d="m24 74 76-30 76 30-76 32z" fill="#ffc79f"/><path d="M24 74v82l76 34v-84z" fill="#ff8a3d"/><path d="M176 74v82l-76 34v-84z" fill="#c25a14"/>
+    <path d="m62 59 76 31v26l-16 7V97L46 65z" fill="#ffe500"/>
+  </symbol>
+</svg>
 <main>
   <section class="hero">
-    <p class="brand">HonestSale <a href="https://github.com/Shamseldeen1/HonestSale">Source code</a></p>
+    <div class="brand"><b>HonestSale</b> <button type="button" id="motion" aria-pressed="false">Stop motion</button> <a href="https://github.com/Shamseldeen1/HonestSale">Source code</a></div>
     <h1>Peel off the sale sticker</h1>
 
-    <div class="stage">
-      <svg id="sticker" viewBox="0 0 400 400" role="img" aria-labelledby="sticker-text">
-        <title id="sticker-text"></title>
-        <defs>
-          <clipPath id="stuck"><polygon id="stuck-shape"/></clipPath>
-          <linearGradient id="back" x1="1" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#d9d2c4"/><stop offset=".35" stop-color="#fffdf6"/><stop offset="1" stop-color="#ebe5d8"/></linearGradient>
-        </defs>
-        <g class="under">
-          <rect width="400" height="400"/>
-          <text x="376" y="64" class="small end">Lowest price in 30 days</text>
-          <text id="u-low" x="376" y="118" class="price end"></text>
-          <text x="376" y="222" class="small end">The real discount</text>
-          <text id="u-real" x="376" y="338" class="big end"></text>
-        </g>
-        <polygon id="shade" class="shade"/>
-        <g class="over" clip-path="url(#stuck)">
-          <rect width="400" height="400"/>
-          <path class="cuts" d="M60 0q14 30 0 60t0 60M340 280q14 30 0 60t0 60"/>
-          <text x="200" y="92" class="word">SALE</text>
-          <text id="o-claimed" x="200" y="232" class="big mid"></text>
-          <text id="o-was" x="200" y="296" class="price mid was"></text>
-          <text id="o-now" x="200" y="352" class="price mid"></text>
-        </g>
-        <polygon id="flap" fill="url(#back)"/>
-      </svg>
-      <label class="peel"><span>Drag the sticker, or use this</span><input type="range" id="peel" min="0" max="100" value="0"></label>
+    <div class="window">
+      <div class="shelf" id="shelf"></div>
+      <div class="stage">
+        <svg id="sticker" viewBox="0 0 400 400" role="img" aria-labelledby="sticker-text">
+          <title id="sticker-text"></title>
+          <defs>
+            <clipPath id="stuck"><polygon id="stuck-shape"/></clipPath>
+            <linearGradient id="back" x1="1" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#cfc3e6"/><stop offset=".35" stop-color="#fffdf6"/><stop offset="1" stop-color="#e3daf3"/></linearGradient>
+          </defs>
+          <g class="under">
+            <rect width="400" height="400"/>
+            <text x="376" y="64" class="small end">Lowest price in 30 days</text>
+            <text id="u-low" x="376" y="118" class="price end"></text>
+            <text x="376" y="222" class="small end">The real discount</text>
+            <text id="u-real" x="376" y="338" class="big end"></text>
+          </g>
+          <polygon id="shade" class="shade"/>
+          <g class="over" clip-path="url(#stuck)">
+            <rect width="400" height="400"/>
+            <path class="cuts" d="M60 0q14 30 0 60t0 60M340 280q14 30 0 60t0 60"/>
+            <text x="200" y="92" class="word">SALE</text>
+            <text id="o-claimed" x="200" y="232" class="big mid"></text>
+            <text id="o-was" x="200" y="296" class="price mid was"></text>
+            <text id="o-now" x="200" y="352" class="price mid"></text>
+          </g>
+          <polygon id="flap" fill="url(#back)"/>
+        </svg>
+        <label class="peel"><span>Drag the sticker, or use this</span><input type="range" id="peel" min="0" max="100" value="0"></label>
+      </div>
     </div>
 
     <form id="quick" class="story">
-      <p>The label says it was <input id="q-was" aria-label="Was price on the label" inputmode="decimal" value="100.00" autocomplete="off">
-      and now it’s <input id="q-now" aria-label="Sale price" inputmode="decimal" value="70.00" autocomplete="off">.
-      But in the last 30 days it cost as little as <input id="q-low" aria-label="Lowest price in the last 30 days" inputmode="decimal" value="75.00" autocomplete="off">.</p>
+      <p>The label says it was <input id="q-was" aria-label="Was price on the label" inputmode="decimal" value="129.00" autocomplete="off">
+      and now it’s <input id="q-now" aria-label="Sale price" inputmode="decimal" value="89.00" autocomplete="off">.
+      But in the last 30 days it cost as little as <input id="q-low" aria-label="Lowest price in the last 30 days" inputmode="decimal" value="89.00" autocomplete="off">.</p>
       <p class="answer" id="answer" role="status"></p>
     </form>
   </section>
 
+  <div class="ticker" aria-hidden="true"><div id="ticker"></div></div>
+
   <section class="check" aria-labelledby="check-title">
-    <h2 id="check-title">Now peel a whole shop</h2>
-    <p>Choose your price history and every past sale is checked at once.</p>
-    <div class="actions">
-      <label class="button" for="file">Choose price history</label>
-      <input type="file" id="file" accept=".csv,text/csv,text/plain">
-      <button type="button" class="plain" id="sample">Try an example shop</button>
+    <div>
+      <h2 id="check-title">Now peel a whole shop</h2>
+      <p>Choose your price history and every past sale is checked at once.</p>
+      <div class="actions">
+        <label class="button" for="file">Choose price history</label>
+        <input type="file" id="file" accept=".csv,text/csv,text/plain">
+        <button type="button" class="plain" id="sample">Try an example shop</button>
+      </div>
+      <label class="option"><input type="checkbox" id="growing"> <span>My country lets a growing sale (−20%, then −40%) keep its first “was” price</span></label>
+      <p>Your file stays on your computer. This page has no server and cannot send it anywhere.</p>
+      <details class="format"><summary>What the file needs</summary>
+        <p>A CSV file with four columns: <b>product</b>, <b>date</b>, <b>price</b> and <b>was_price</b>. Add one row each time a price changed, and leave was_price empty when there was no sale. <a href="sample.csv" download>Download the example file</a></p>
+      </details>
     </div>
-    <label class="option"><input type="checkbox" id="growing"> <span>My country lets a growing sale (−20%, then −40%) keep its first “was” price</span></label>
-    <p class="note">Your file stays on your computer. This page has no server and cannot send it anywhere.</p>
-    <details class="format"><summary>What the file needs</summary>
-      <p>A CSV file with four columns: <b>product</b>, <b>date</b>, <b>price</b> and <b>was_price</b>. Add one row each time a price changed, and leave was_price empty when there was no sale. <a href="sample.csv" download>Download the example file</a></p>
-    </details>
+    <div class="scan" id="scan" aria-hidden="true"></div>
   </section>
 
   <section id="results" class="results" hidden aria-labelledby="result-title">
@@ -82,9 +140,13 @@
   </section>
 
   <section class="rule">
-    <h2>The rule behind it</h2>
-    <p>When a shop in the EU announces a price reduction, the “was” price must be the lowest price of at least the 30 days before it (<a href="https://eur-lex.europa.eu/eli/dir/1998/6/2022-05-28">Directive 98/6/EC, Article 6a</a>). In 2024 the EU Court of Justice added that the percentage must be calculated from that price too (<a href="https://curia.europa.eu/jcms/upload/docs/application/pdf/2024-09/cp240152en.pdf">case C-330/23</a>).</p>
-    <p>Countries may have their own rules for growing sales, new products and food that spoils quickly. HonestSale finds sales that need attention. It is not legal advice.</p>
+    <figure id="thirty"><div class="nights" aria-hidden="true"></div>
+      <figcaption>The 30 days before the headphones sale. They cost 89 on 13 of those days, so 89 is the price that counts.</figcaption></figure>
+    <div>
+      <h2>Thirty days, one lowest price</h2>
+      <p>When a shop in the EU announces a price reduction, the “was” price must be the lowest price of at least the 30 days before it (<a href="https://eur-lex.europa.eu/eli/dir/1998/6/2022-05-28">Directive 98/6/EC, Article 6a</a>). In 2024 the EU Court of Justice added that the percentage must be calculated from that price too (<a href="https://curia.europa.eu/jcms/upload/docs/application/pdf/2024-09/cp240152en.pdf">case C-330/23</a>).</p>
+      <p>Countries may have their own rules for growing sales, new products and food that spoils quickly. HonestSale finds sales that need attention. It is not legal advice.</p>
+    </div>
   </section>
 </main>
 </body>

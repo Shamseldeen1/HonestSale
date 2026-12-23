@@ -2,23 +2,12 @@
 import { audit, OK, parseCents, PROBLEM, readPrices, REVIEW, summary, WINDOW } from "./audit.js";
 import { isoDay, showDay, toCsv } from "./csv.js";
 import { SAMPLE } from "./sample.js";
+import { setUpScene, setUpShelf } from "./scene.js";
+import { el, money, percent, picture, pictureFor } from "./show.js";
 import { setUpSticker } from "./sticker.js";
 
 const $ = (id) => document.getElementById(id);
-const money = (cents) => (cents / 100).toLocaleString("en-GB", { minimumFractionDigits: 2 });
-/** 0.301 -> "−30%". Only a free product may say −100%, so 99.9% stays −99%. */
-const percent = (x) => {
-  const n = x < 1 ? Math.min(99, Math.round(x * 100)) : 100;
-  return n > 0 ? `−${n}%` : "0%";
-};
 const SHOW_AT_MOST = 200;               // a page with 20,000 charts would freeze
-
-/** Make an element. Text goes in as text, never as HTML, so a file can't inject code. */
-function el(tag, props = {}, ...children) {
-  const node = Object.assign(document.createElement(tag), props);
-  node.append(...children);
-  return node;
-}
 
 // ---- the sticker at the top ---------------------------------------------------
 /** Put text in the drawing, smaller when it is longer, so it always fits. */
@@ -81,10 +70,11 @@ function card(sale) {
   const really = sale.verdict !== PROBLEM ? "" : ` It should have said ${money(sale.prior)}` +
     (sale.real > 0 ? `, so ${percent(sale.real)}.` : ", so no discount at all.");
   return el("li", { className: sale.verdict },
-    el("h3", { textContent: sale.product }),
+    el("div", { className: "photo" }, picture(pictureFor(sale.product))),
+    el("div", {}, el("h3", { textContent: sale.product }),
     el("p", {}, el("span", { className: "verdict", textContent: TITLES[sale.verdict] }), ` ${showDay(sale.day)}. ${says}${really}`),
     sale.verdict === PROBLEM ? "" : el("p", { textContent: sale.why }),
-    strip(sale));
+    strip(sale)));
 }
 
 // ---- results --------------------------------------------------------------------
@@ -127,7 +117,16 @@ function start(newText) {
   $("results").scrollIntoView();
 }
 
-$("quick").addEventListener("input", drawSticker);
+const isStill = () => document.documentElement.classList.contains("still") || matchMedia("(prefers-reduced-motion: reduce)").matches;
+const shelf = setUpShelf((sale) => {
+  $("q-was").value = money(sale.was);
+  $("q-now").value = money(sale.price);
+  $("q-low").value = money(sale.prior);
+  drawSticker();
+  stick(isStill());
+});
+const stick = setUpSticker($("sticker"), $("peel"), () => shelf.reveal());
+$("quick").addEventListener("input", () => { shelf.clear(); drawSticker(); });
 $("quick").addEventListener("submit", (e) => e.preventDefault());
 $("sample").addEventListener("click", () => start(SAMPLE));
 $("file").addEventListener("change", async (e) => {
@@ -145,5 +144,5 @@ $("download").addEventListener("click", () => {
   el("a", { href: url, download: "honestsale-report.csv" }).click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 });
-drawSticker();
-setUpSticker($("sticker"), $("peel"));
+setUpScene();
+shelf.pick("Wireless headphones");

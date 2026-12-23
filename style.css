@@ -1,81 +1,123 @@
-/* One idea: a sale is a sticker, and the truth is under it.
-   Bubblegum pink shelf, grocery-sign lettering, yellow stickers, plum ink. */
+/* One idea: a shop window at night. Every product has its own coloured light,
+   and the sale sticker in the middle peels off to show the truth. */
 @font-face { font-family: Bowlby; src: url(fonts/bowlby.woff2) format("woff2"); font-display: swap; }
 @font-face { font-family: Familjen; src: url(fonts/familjen.woff2) format("woff2"); font-weight: 400 700; font-display: swap; }
-:root { --pink: #ff86b5; --plum: #3a0a3e; --yellow: #ffe500; --white: #fff; --blush: #ffe3ee; --mint: #a8efc9; }
+:root { color-scheme: dark; --night: #170b2b; --dusk: #2a1650; --sea: #052c40; --wine: #430d3f; --text: #f8efff; --ink: #2a0a34;
+  --pink: #ff86b5; --yellow: #ffe500; --cyan: #37dcf2; --orange: #ff9a55; --green: #4be3a4; --violet: #7a58e8; }
 * { box-sizing: border-box; }
-body { margin: 0; background: var(--pink); color: var(--plum); font: 400 1.125rem/1.5 Familjen, "Trebuchet MS", sans-serif; }
-section { padding-inline: max(1.25rem, calc(50vw - 34rem)); }
+body { margin: 0; background: var(--night); color: var(--text); font: 400 1.125rem/1.55 Familjen, "Trebuchet MS", sans-serif; }
+section { padding-inline: max(1.25rem, calc(50vw - 38rem)); }
 a { color: inherit; text-underline-offset: .2em; }
-:focus-visible { outline: 4px solid var(--plum); outline-offset: 3px; }
-h1, h2, h3 { font: 400 1rem/1.02 Bowlby, Impact, sans-serif; margin: 0; text-wrap: balance; }
-h2 { font-size: clamp(1.9rem, 4.6vw, 3.2rem); }
+:focus-visible { outline: 4px solid var(--cyan); outline-offset: 4px; }
+h1, h2, h3 { font: 400 1rem/1.04 Bowlby, Impact, sans-serif; margin: 0; text-wrap: balance; }
+h2 { font-size: clamp(1.9rem, 4.2vw, 3.3rem); }
 p { max-width: 60ch; margin: .8rem 0; }
+.defs { position: absolute; }
 
-.hero { text-align: center; padding-bottom: 4rem; overflow: hidden; }
-.brand { display: flex; justify-content: space-between; max-width: none; font-weight: 700; margin: 1rem 0 0; }
-.brand a { font-weight: 400; }
-h1 { font-size: clamp(2.5rem, 6.4vw, 5.2rem); margin: 1.4rem 0 1.8rem; }
+/* ---- the window ---- */
+.hero { position: relative; overflow: hidden; text-align: center; padding-bottom: 3rem; background: radial-gradient(60rem 34rem at 50% 24rem, #4a2390, transparent 70%), var(--night); }
+.brand { display: flex; align-items: center; gap: 1.4rem; padding: 1rem 0; } .brand b { margin-right: auto; font-size: 1.2rem; }
+.brand button { font: 700 1rem Familjen, sans-serif; color: inherit; background: none; border: 2px solid currentColor; padding: .3rem .8rem; cursor: pointer; }
+h1 { font-size: clamp(2.3rem, 5.6vw, 4.9rem); color: var(--pink); margin: .4rem 0 1.4rem; text-shadow: 0 0 .5em rgb(255 60 140 / .55); animation: neon 1.3s steps(1) 1; }
+@keyframes neon { 0%, 18%, 30% { opacity: .25; } 10%, 24%, 40%, 100% { opacity: 1; } }
 
-/* The sticker */
-.stage { width: min(24rem, 78vw); margin: 0 auto; }
-#sticker { display: block; width: 100%; overflow: visible; transform: rotate(-4deg); cursor: grab; touch-action: pan-y; user-select: none; }
-#sticker:active { cursor: grabbing; }
-#sticker text { font-family: Bowlby, Impact, sans-serif; fill: var(--plum); }
-.over rect { fill: var(--yellow); } .under rect { fill: var(--white); }
-.shade { fill: var(--plum); opacity: .16; }
-.cuts { fill: none; stroke: var(--plum); stroke-width: 1.5; stroke-dasharray: 26 9; opacity: .35; }
-#sticker .word { font-size: 64px; text-anchor: middle; letter-spacing: .04em; }
-#sticker .price { font-size: 44px; } #sticker .was { text-decoration: line-through; font-size: 32px; }
-#sticker .small { font: 700 21px Familjen, sans-serif; }
-#sticker .end { text-anchor: end; } #sticker .mid { text-anchor: middle; }
-.peel { display: block; margin-top: 1.8rem; font-weight: 700; }
-.peel input { display: block; width: 100%; margin: .5rem 0 0; appearance: none; height: 2rem; background: linear-gradient(var(--plum), var(--plum)) center / 100% 4px no-repeat; cursor: pointer; }
-.peel input::-webkit-slider-thumb { appearance: none; width: 2rem; height: 2rem; background: var(--yellow); border: 4px solid var(--plum); transform: rotate(-8deg); }
-.peel input::-moz-range-thumb { width: 1.6rem; height: 1.6rem; background: var(--yellow); border: 4px solid var(--plum); border-radius: 0; }
+.window { display: grid; grid-template-columns: 1fr 1fr minmax(0, 23rem) 1fr 1fr; gap: 1.2rem; align-items: end; }
+.shelf { display: contents; }
+.stage { grid-column: 3; grid-row: 1; padding: 0 .8rem; }
+.item { grid-row: 1; position: relative; font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; margin-bottom: 5.6rem; }
+.item:nth-child(1) { grid-column: 1; } .item:nth-child(2) { grid-column: 2; } .item:nth-child(3) { grid-column: 4; } .item:nth-child(4) { grid-column: 5; }
+/* The arch is the light. It is dim until the product is chosen. */
+.arch { display: block; position: relative; aspect-ratio: 3 / 4.5; border-radius: 50vw 50vw 0 0; background: linear-gradient(to top, var(--light), transparent 130%); filter: brightness(.8); transition: filter .5s; border-bottom: 10px solid var(--light); }
+.item:hover .arch { filter: brightness(.95); } .item[aria-pressed="true"] .arch { filter: none; box-shadow: 0 0 5rem -1rem var(--light); }
+.item svg { position: absolute; left: 7%; bottom: 14px; width: 86%; overflow: visible; }
+.item:hover svg { animation: hop .5s; } @keyframes hop { 40% { transform: translateY(-14px) rotate(-3deg); } }
+.item[data-id="lamp"] { --light: #ff9a55; } .item[data-id="headphones"] { --light: #a13bff; } .item[data-id="grinder"] { --light: #1bb6e0; } .item[data-id="coat"] { --light: #f0468f; }
+.name { display: block; margin-top: .6rem; font-weight: 700; }
+.tag { position: absolute; z-index: 1; top: 3%; right: -4%; font: 400 1.35rem/1 Bowlby, sans-serif; background: var(--yellow); color: var(--ink); padding: .5rem .6rem; transform-origin: 50% -40%; animation: swing 3.2s ease-in-out infinite; }
+.tag.true { background: #fff; }
+@keyframes swing { 0%, 100% { transform: rotate(7deg); } 50% { transform: rotate(-5deg); } }
+.item:nth-child(2) .tag { animation-delay: -1s; } .item:nth-child(3) .tag { animation-delay: -2s; } .item:nth-child(4) .tag { animation-delay: -.5s; }
+.beam { opacity: .5; animation: glow 4s ease-in-out infinite; } @keyframes glow { 50% { opacity: .85; } }
+.crank { transform-origin: 100px 60px; animation: crank 2.6s linear infinite; } @keyframes crank { 50% { transform: scaleX(-1); } }
 
-/* The three numbers live inside a sentence, so nobody has to guess what a field means. */
-.story { margin-top: 2.2rem; }
-.story p { font-size: clamp(1.25rem, 2.5vw, 1.7rem); line-height: 1.85; margin-inline: auto; max-width: 36ch; }
-.story input { width: 6.4em; font: 700 1em Familjen, sans-serif; color: inherit; text-align: center; background: var(--white); border: 0; border-bottom: 4px solid var(--plum); padding: .05em .2em; }
-.story .answer { text-wrap: balance; font-weight: 700; line-height: 1.4; min-height: 2.8em; margin-top: .4rem; }
+/* ---- the sticker ---- */
+#sticker { display: block; width: 100%; overflow: visible; transform: rotate(-4deg); cursor: grab; touch-action: pan-y; user-select: none; position: relative; z-index: 2; }
+#sticker:active { cursor: grabbing; } #sticker.slap { animation: slap .35s ease-out; }
+@keyframes slap { from { transform: rotate(8deg) scale(1.35); opacity: 0; } 70% { transform: rotate(-5deg) scale(.97); opacity: 1; } }
+#sticker text { font-family: Bowlby, Impact, sans-serif; fill: var(--ink); }
+.over rect { fill: var(--yellow); } .under rect { fill: #fff; } .shade { fill: var(--ink); opacity: .16; }
+.cuts { fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-dasharray: 26 9; opacity: .35; }
+#sticker .word { font-size: 64px; text-anchor: middle; letter-spacing: .04em; } #sticker .price { font-size: 44px; } #sticker .was { text-decoration: line-through; font-size: 32px; }
+#sticker .small { font: 700 21px Familjen, sans-serif; } #sticker .end { text-anchor: end; } #sticker .mid { text-anchor: middle; }
+.peel { display: block; margin-top: 1.6rem; font-weight: 700; }
+.peel input { display: block; width: 100%; margin: .3rem 0 0; appearance: none; height: 2rem; background: linear-gradient(var(--pink), var(--pink)) center / 100% 4px no-repeat; cursor: pointer; }
+.peel input::-webkit-slider-thumb { appearance: none; width: 2rem; height: 2rem; background: var(--yellow); border: 4px solid var(--ink); transform: rotate(-8deg); }
+.peel input::-moz-range-thumb { width: 1.6rem; height: 1.6rem; background: var(--yellow); border: 4px solid var(--ink); border-radius: 0; }
 
-.check { background: var(--plum); color: var(--white); padding-block: 4rem; }
-.check :focus-visible { outline-color: var(--yellow); }
+.story { margin-top: 1.6rem; }
+.story p { font-size: clamp(1.2rem, 2.1vw, 1.6rem); line-height: 1.9; margin-inline: auto; max-width: 47ch; }
+.story input { width: 5.6em; font: 700 1em Familjen, sans-serif; color: #fff; text-align: center; background: var(--dusk); border: 0; border-bottom: 4px solid var(--cyan); padding: .05em .2em; }
+.story .answer { text-wrap: balance; max-width: none; margin-top: .2rem; min-height: 1.5em; line-height: 1.4; font: 400 clamp(1.3rem, 2.7vw, 2.1rem)/1.3 Bowlby, sans-serif; color: var(--yellow); }
+
+/* ---- a belt of old stickers, across the whole page ---- */
+.ticker { overflow: hidden; background: var(--ink); padding: 1.1rem 0; }
+.ticker > div { display: flex; width: max-content; animation: belt 38s linear infinite; } @keyframes belt { to { transform: translateX(-50%); } }
+.ticker span { display: flex; align-items: center; gap: .7rem; margin-right: 1.2rem; padding: .3rem 1rem .3rem .5rem; font-weight: 700; color: var(--ink); background: var(--c); }
+.ticker span:nth-child(odd) { transform: rotate(-1.5deg); } .ticker svg { width: 2.6rem; height: 2.6rem; }
+
+/* ---- check a whole shop ---- */
+.check { display: grid; grid-template-columns: 1.1fr 1fr; gap: 2rem 5rem; align-items: center; padding-block: 5rem; background: radial-gradient(40rem 30rem at 85% 50%, #0b6480, transparent 75%), var(--sea); }
+.check h2 { color: var(--cyan); }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.4rem; margin: 1.5rem 0; }
 .button, .plain { font: 700 1.15rem Familjen, sans-serif; padding: .8rem 1.4rem; cursor: pointer; border: 4px solid transparent; }
-.button { background: var(--yellow); color: var(--plum); transform: rotate(-1.5deg); }
-.button:hover { transform: rotate(0); }
-.plain { background: none; color: inherit; border-color: currentColor; }
-.check .plain:hover { background: var(--white); color: var(--plum); }
-.results .plain:hover { background: var(--yellow); }
-#file { position: absolute; opacity: 0; width: 1px; height: 1px; }
-.button:has(+ #file:focus-visible) { outline: 4px solid var(--white); outline-offset: 3px; }
-.option { display: flex; gap: .7rem; align-items: baseline; max-width: 60ch; }
-.option input { width: 1.1rem; height: 1.1rem; accent-color: var(--yellow); flex: none; }
+.button { background: var(--yellow); color: var(--ink); transform: rotate(-1.5deg); transition: transform .2s; } .button:hover { transform: rotate(1deg) scale(1.04); }
+.plain { background: none; color: inherit; border-color: currentColor; } .plain:hover { background: var(--text); color: var(--night); }
+#file { position: absolute; opacity: 0; width: 1px; height: 1px; } .button:has(+ #file:focus-visible) { outline: 4px solid var(--cyan); outline-offset: 4px; }
+.option { display: flex; gap: .7rem; align-items: baseline; max-width: 60ch; } .option input { width: 1.1rem; height: 1.1rem; accent-color: var(--yellow); flex: none; }
 .format summary { cursor: pointer; text-decoration: underline; text-underline-offset: .2em; width: max-content; }
 
-.results { background: var(--white); padding-block: 4rem 2rem; }
-#result-title:focus { outline: none; }
-#errors { background: var(--blush); padding: .8rem 1.1rem; }
-select { font: inherit; font-weight: 700; padding: .6rem; border: 4px solid var(--plum); border-radius: 0; background: #fff; color: inherit; max-width: 100%; }
-#sales { list-style: none; padding: 0; margin: 2.5rem 0 0; }
-#sales li { margin-bottom: 4rem; }
-#sales h3 { font-size: clamp(1.4rem, 3vw, 2rem); overflow-wrap: anywhere; }
-.verdict { display: inline-block; font-weight: 700; padding: .15rem .7rem; background: var(--blush); }
-.problem .verdict { background: var(--plum); color: var(--white); } .ok .verdict { background: var(--mint); }
+/* The scanner: a bar of light passes over the shop, and each sale gets its verdict. */
+.scan { position: relative; padding: .4rem 0; }
+.scan div { display: grid; grid-template-columns: 4.6rem 1fr auto; align-items: center; gap: 1rem; padding: .45rem 1.1rem .45rem .6rem; margin: .5rem 0; background: rgb(255 255 255 / .09); }
+.scan svg { width: 4.4rem; height: 4.4rem; } .scan b { display: block; }
+.scan i { font: 400 1.05rem/1 Bowlby, sans-serif; padding: .55rem .7rem; background: var(--yellow); color: var(--ink); transition: background .3s; }
+.scan .done.problem i { background: var(--pink); } .scan .done.ok i { background: var(--green); } .scan .done i { animation: stamp .35s ease-out; } @keyframes stamp { from { transform: scale(1.7) rotate(-10deg); } }
+.scan hr { position: absolute; z-index: 1; inset: 0 -1.2rem auto; height: 5px; border: 0; margin: 0; background: #fff; box-shadow: 0 0 1.6rem .5rem var(--cyan); opacity: 0; }
+.scan.run hr { animation: beam 2.8s linear 1; } @keyframes beam { 0% { top: 0; opacity: 1; } 95% { opacity: 1; } 100% { top: 100%; opacity: 0; } }
 
+/* ---- results ---- */
+.results { padding-block: 5rem 2rem; } .results h2 { color: var(--yellow); } #result-title:focus { outline: none; }
+#errors { background: var(--dusk); padding: .8rem 1.1rem; }
+select { font: inherit; font-weight: 700; padding: .6rem; border: 4px solid currentColor; border-radius: 0; background: var(--night); color: inherit; max-width: 100%; }
+#sales { list-style: none; padding: 0; margin: 2.5rem 0 0; }
+#sales li { display: grid; grid-template-columns: 13rem minmax(0, 1fr); gap: 1rem 3rem; align-items: center; margin-bottom: 4rem; }
+#sales .photo { --light: var(--violet); background: linear-gradient(to top, var(--light), transparent 130%); border-radius: 50vw 50vw 0 0; padding: 3.2rem 1.1rem .8rem; border-bottom: 10px solid var(--light); }
+#sales .problem .photo { --light: #f0468f; } #sales .ok .photo { --light: #1d9c69; } .photo svg { display: block; width: 100%; }
+#sales h3 { font-size: clamp(1.4rem, 3vw, 2.1rem); overflow-wrap: anywhere; }
+.verdict { display: inline-block; font-weight: 700; padding: .1rem .7rem; background: #d8caff; color: var(--ink); } .problem .verdict { background: var(--pink); } .ok .verdict { background: var(--green); }
 /* The last 30 days as price stickers in a row. Width = how long, height = how expensive. */
-.strip { display: grid; grid-template-columns: minmax(0, 1fr) clamp(5.5rem, 16vw, 9rem); gap: .6rem; margin-top: 1.2rem; }
-.days { display: flex; align-items: flex-end; height: 9.5rem; gap: 3px; background: var(--blush); }
-.bar { min-width: 0; height: 100%; }
-.bar { flex-basis: 0; display: flex; align-items: flex-end; }
-.bar span, .now span { display: block; width: 100%; background: var(--pink); padding: .5rem .6rem; font-weight: 700; font-size: 1.15rem; line-height: 1.1; min-height: 2.2rem; overflow: hidden; white-space: nowrap; }
-.bar.lowest span { background: var(--yellow); }
-.bar.unknown span { background: repeating-linear-gradient(45deg, #fff 0 6px, var(--blush) 6px 12px); height: 100%; font-weight: 400; font-size: 1rem; }
-.now { display: flex; align-items: flex-end; height: 9.5rem; }
-.now span { background: var(--plum); color: var(--white); }
+.strip { display: grid; grid-template-columns: minmax(0, 1fr) clamp(5.5rem, 14vw, 9rem); gap: .6rem; margin-top: 1.2rem; }
+.days { display: flex; align-items: flex-end; height: 9.5rem; gap: 3px; background: var(--dusk); } .now { display: flex; align-items: flex-end; height: 9.5rem; }
+.bar { flex-basis: 0; min-width: 0; height: 100%; display: flex; align-items: flex-end; }
+.bar span, .now span { display: block; width: 100%; background: #6a46dc; color: #fff; padding: .5rem .6rem; font-weight: 700; font-size: 1.15rem; line-height: 1.1; min-height: 2.2rem; overflow: hidden; white-space: nowrap; transform-origin: bottom; animation: grow .6s ease-out; }
+@keyframes grow { from { transform: scaleY(0); } }
+.bar.lowest span { background: var(--yellow); color: var(--ink); } .now span { background: var(--pink); color: var(--ink); }
+.bar.unknown span { background: repeating-linear-gradient(45deg, var(--night) 0 6px, var(--dusk) 6px 12px); height: 100%; font-weight: 400; font-size: 1rem; }
 .strip small { font-size: .95rem; } .strip .ends { display: flex; justify-content: space-between; gap: 1rem; }
 
-.rule { background: var(--white); padding-block: 3rem 5rem; }
-@media (max-width: 40rem) { .story p { max-width: none; } .bar span, .now span { font-size: 1rem; padding: .4rem .35rem; } }
+/* ---- thirty nights ---- */
+.rule { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem 5rem; align-items: center; padding-block: 5rem 6rem; background: radial-gradient(44rem 30rem at 18% 60%, #8a1c63, transparent 75%), var(--wine); } .rule h2 { color: var(--orange); }
+.rule figure { margin: 0; } .nights { display: flex; align-items: flex-end; gap: 4px; height: 17rem; }
+.nights span { flex: 1; background: var(--orange); transform-origin: bottom; } .nights .low { background: var(--yellow); box-shadow: 0 0 1.4rem -.2rem var(--yellow); } figcaption { margin-top: 1rem; }
+.nights.wait span { transform: scaleY(0); } .nights span { transition: transform .5s ease-out; }
+
+@media (max-width: 62rem) {
+  .window { grid-template-columns: repeat(4, 1fr); gap: .8rem; align-items: start; } .stage { grid-column: 1 / -1; width: min(22rem, 78vw); margin: 0 auto 1rem; padding: 0; }
+  .item { grid-row: 2; margin: 1rem 0 0; } .item:nth-child(3) { grid-column: 3; } .item:nth-child(4) { grid-column: 4; }
+  .tag { font-size: clamp(.8rem, 2.6vw, 1.2rem); padding: .4rem; top: -4%; } .name { font-size: .95rem; line-height: 1.2; }
+  .check, .rule { grid-template-columns: minmax(0, 1fr); padding-block: 3.5rem; }
+}
+@media (max-width: 40rem) { .brand { gap: .9rem; } #sales li { grid-template-columns: minmax(0, 1fr); } #sales .photo { width: 9rem; padding-top: 2.2rem; } .bar span, .now span { font-size: 1rem; padding: .4rem .35rem; } .nights { height: 12rem; gap: 2px; } }
+/* "Stop motion", and the same wish set in the visitor's own computer. */
+.still *, .still *::before { animation: none !important; transition: none !important; }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }

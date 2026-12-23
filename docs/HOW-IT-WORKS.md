@@ -5,7 +5,9 @@
 | `js/csv.js` | Read and write CSV files and dates |
 | `js/audit.js` | **The rule.** Decide if each sale is honest |
 | `js/sticker.js` | Fold the sale sticker at the top of the page |
-| `js/app.js` | Show the answers on the page |
+| `js/scene.js` | The pictures and the motion: shop window, moving belt, scanner, thirty days |
+| `js/show.js` | Small helpers: money, percent, and which drawing fits a product name |
+| `js/app.js` | Show the answers on the page, and connect the parts |
 | `tests/audit.test.mjs` | Prove that the rule is right |
 
 The rule knows nothing about the page. That is why it can be tested in a tenth of a second, and why it could
@@ -49,6 +51,14 @@ The sticker is a square with sides of 400. `fold()` cuts it along a diagonal lin
 line has been peeled. To draw the folded part, each corner is mirrored over the line: the point `(x, y)` lands on
 `(c − y, c − x)`. A test checks that the stuck part and the folded part together are always as big as the whole
 sticker, so no paper is lost. The slider does the same job as the mouse, so the page also works with a keyboard.
+
+## The pictures and the motion
+
+- The products are drawings inside `index.html`, so nothing is loaded from another website. `pictureFor()` picks a
+  drawing by looking for words in the product name, and shows a box when it does not know the product.
+- The products in the window use the example shop, checked by the same `audit()`. If the rule changed, the window would too.
+- Moving things can make some people feel ill. "Stop motion" stops everything, and the page also respects the
+  "reduce motion" setting of the visitor's computer.
 
 ## Safety
 

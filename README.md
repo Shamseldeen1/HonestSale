@@ -2,9 +2,9 @@
 
 **Find sale prices that break the EU 30-day rule, before a regulator does.**
 
-[Open HonestSale](https://shamseldeen1.github.io/HonestSale/) and peel the sticker, or press *Try an example shop*.
+[Open HonestSale](https://shamseldeen1.github.io/HonestSale/) pick a product, and peel off its sale sticker. Or press *Try an example shop*.
 
-![The HonestSale page: a yellow sale sticker that peels off to show the real discount](docs/screenshot.png)
+![A dark shop window with four products and a yellow sale sticker that peels off to show the real discount](docs/screenshot.png)
 
 ## The problem
 
